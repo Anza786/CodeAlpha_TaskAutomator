@@ -1,0 +1,14 @@
+Web Scraping Report
+Generated : 2026-06-30 02:19:08
+URL       : https://www.google.com
+==================================================
+
+TITLE:
+Google
+
+DESCRIPTION:
+N/A
+
+H1 HEADINGS:
+
+H2 HEADINGS:

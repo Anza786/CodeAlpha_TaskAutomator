@@ -1,0 +1,20 @@
+Web Scraping Report
+Generated : 2026-06-30 02:18:53
+URL       : https://www.linkedin.com
+==================================================
+
+TITLE:
+LinkedIn: Log In or Sign Up
+
+DESCRIPTION:
+1 billion members | Manage your professional identity. Build and engage with your professional network. Access knowledge, insights and opportunities.
+
+H1 HEADINGS:
+  - Welcome to your professional community
+
+H2 HEADINGS:
+  - Explore top LinkedIn content
+  - Find the right job or internship for you
+  - Post your job for millions of people to see
+  - Discover the best software tools
+  - Keep your mind sharp with games

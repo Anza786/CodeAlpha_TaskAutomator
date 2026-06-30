@@ -1,0 +1,24 @@
+Web Scraping Report
+Generated : 2026-06-30 02:16:25
+URL       : https://python.org
+==================================================
+
+TITLE:
+Welcome to Python.org
+
+DESCRIPTION:
+The official home of the Python Programming Language
+
+H1 HEADINGS:
+  - Intuitive Interpretation
+  - Compound Data Types
+  - All the Flow You’d Expect
+  - Functions Defined
+  - Quick & Easy to Learn
+
+H2 HEADINGS:
+  - Get Started
+  - Download
+  - Docs
+  - Jobs
+  - Latest News

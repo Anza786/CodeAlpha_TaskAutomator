@@ -1,0 +1,18 @@
+Web Scraping Report
+Generated : 2026-06-30 02:16:50
+URL       : https://flask.palletsprojects.com
+==================================================
+
+TITLE:
+Welcome to Flask — Flask Documentation (3.1.x)
+
+DESCRIPTION:
+N/A
+
+H1 HEADINGS:
+  - Welcome to Flask¶
+
+H2 HEADINGS:
+  - User’s Guide¶
+  - API Reference¶
+  - Additional Notes¶

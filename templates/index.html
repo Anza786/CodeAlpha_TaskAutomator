@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Task Automator | CodeAlpha</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">⚡ <span>Task</span>Automator</div>
+    <div class="nav-badge">CodeAlpha Internship</div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Python Automation · Flask · Real-World Tools</div>
+    <h1 class="hero-title">Python Task Automator</h1>
+    <p class="hero-sub">Three powerful automation tools in one professional web app.</p>
+    <div class="hero-tools">
+      <span class="tool-chip">📁 JPG Organizer</span>
+      <span class="tool-chip">📧 Email Extractor</span>
+      <span class="tool-chip">🌐 Web Scraper</span>
+    </div>
+  </div>
+</div>
+
+<div class="main-container">
+
+  <div class="tabs">
+    <button class="tab active" id="tab-btn-jpg" onclick="switchTab('jpg', this)">📁 JPG Organizer</button>
+    <button class="tab" id="tab-btn-email" onclick="switchTab('email', this)">📧 Email Extractor</button>
+    <button class="tab" id="tab-btn-scraper" onclick="switchTab('scraper', this)">🌐 Web Scraper</button>
+  </div>
+
+  <!-- TOOL 1: JPG -->
+  <div class="tool-panel active" id="tab-jpg">
+    <div class="tool-grid">
+      <div class="tool-info">
+        <div class="tool-icon">📁</div>
+        <h2 class="tool-title">JPG File Organizer</h2>
+        <p class="tool-desc">Upload multiple files and this tool will automatically separate and organize all JPG/JPEG images into a dedicated folder.</p>
+        <div class="concept-tags">
+          <span class="ctag">os</span>
+          <span class="ctag">shutil</span>
+          <span class="ctag">file handling</span>
+        </div>
+        <div class="how-box">
+          <div class="how-title">How it works</div>
+          <div class="how-step"><span>1</span> Upload any files</div>
+          <div class="how-step"><span>2</span> Script scans for .jpg/.jpeg</div>
+          <div class="how-step"><span>3</span> Moves them to organized folder</div>
+          <div class="how-step"><span>4</span> Preview images in browser</div>
+        </div>
+      </div>
+      <div class="tool-form">
+        <div class="upload-area" id="jpg-upload-area" onclick="document.getElementById('jpg-files').click()">
+          <div class="upload-icon">🖼️</div>
+          <div class="upload-text">Click to upload files</div>
+          <div class="upload-sub">JPG files will be automatically detected</div>
+          <input type="file" id="jpg-files" multiple style="display:none" onchange="updateJpgLabel()"/>
+        </div>
+        <div class="file-label" id="jpg-label">No files selected</div>
+        <button class="btn-run" id="jpg-btn" onclick="organizeJpg()">⚡ Organize JPG Files</button>
+        <div class="result-box" id="jpg-result" style="display:none"></div>
+        <div id="images-preview-wrap" style="display:none">
+          <div class="preview-title">🖼️ Moved Images Preview</div>
+          <div id="images-preview" class="images-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOL 2: EMAIL -->
+  <div class="tool-panel" id="tab-email">
+    <div class="tool-grid">
+      <div class="tool-info">
+        <div class="tool-icon">📧</div>
+        <h2 class="tool-title">Email Extractor</h2>
+        <p class="tool-desc">Upload any .txt file containing text with email addresses. This tool uses Regex to extract all emails and saves them to a clean file.</p>
+        <div class="concept-tags">
+          <span class="ctag">re (regex)</span>
+          <span class="ctag">file handling</span>
+          <span class="ctag">input/output</span>
+        </div>
+        <div class="how-box">
+          <div class="how-title">How it works</div>
+          <div class="how-step"><span>1</span> Upload a .txt file</div>
+          <div class="how-step"><span>2</span> Regex scans for email patterns</div>
+          <div class="how-step"><span>3</span> Extracted emails saved to file</div>
+        </div>
+      </div>
+      <div class="tool-form">
+        <div class="upload-area" id="email-upload-area" onclick="document.getElementById('email-file').click()">
+          <div class="upload-icon">📄</div>
+          <div class="upload-text">Click to upload .txt file</div>
+          <div class="upload-sub">Any text file with email addresses</div>
+          <input type="file" id="email-file" accept=".txt" style="display:none" onchange="updateEmailLabel()"/>
+        </div>
+        <div class="file-label" id="email-label">No file selected</div>
+        <button class="btn-run" onclick="extractEmails()">⚡ Extract Emails</button>
+        <div class="result-box" id="email-result" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOL 3: SCRAPER -->
+  <div class="tool-panel" id="tab-scraper">
+    <div class="tool-grid">
+      <div class="tool-info">
+        <div class="tool-icon">🌐</div>
+        <h2 class="tool-title">Web Scraper</h2>
+        <p class="tool-desc">Enter any website URL and this tool will scrape the page title, description, and headings — then save the results to a file automatically.</p>
+        <div class="concept-tags">
+          <span class="ctag">requests</span>
+          <span class="ctag">BeautifulSoup</span>
+          <span class="ctag">file handling</span>
+        </div>
+        <div class="how-box">
+          <div class="how-title">How it works</div>
+          <div class="how-step"><span>1</span> Enter a website URL</div>
+          <div class="how-step"><span>2</span> requests fetches the page</div>
+          <div class="how-step"><span>3</span> BeautifulSoup extracts data</div>
+          <div class="how-step"><span>4</span> Results saved to .txt file</div>
+        </div>
+      </div>
+      <div class="tool-form">
+        <div class="url-input-wrap">
+          <span class="url-prefix">🌐</span>
+          <input type="text" id="scrape-url" class="url-input" placeholder="https://example.com" onkeydown="if(event.key==='Enter') scrapeWebsite()"/>
+        </div>
+        <div class="url-suggestions">
+          <span class="url-hint">Try:</span>
+          <button class="url-sug" onclick="setUrl('https://python.org')">python.org</button>
+          <button class="url-sug" onclick="setUrl('https://github.com')">github.com</button>
+          <button class="url-sug" onclick="setUrl('https://flask.palletsprojects.com')">flask docs</button>
+        </div>
+        <button class="btn-run" onclick="scrapeWebsite()">⚡ Scrape Website</button>
+        <div class="result-box" id="scraper-result" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <p>Built with 🐍 Python & Flask &nbsp;|&nbsp; CodeAlpha Python Internship</p>
+</footer>
+
+<script>
+// ── TABS ──
+function switchTab(name, btn) {
+  document.querySelectorAll(".tab").forEach(function(t){ t.classList.remove("active"); });
+  document.querySelectorAll(".tool-panel").forEach(function(p){ p.classList.remove("active"); });
+  btn.classList.add("active");
+  document.getElementById("tab-" + name).classList.add("active");
+}
+
+// ── TOOL 1: JPG ──
+var lastJpgFolder = "";
+
+function updateJpgLabel() {
+  var files = document.getElementById("jpg-files").files;
+  var label = document.getElementById("jpg-label");
+  label.textContent = files.length + " file(s) selected";
+  document.getElementById("jpg-upload-area").classList.add("has-file");
+  document.getElementById("images-preview-wrap").style.display = "none";
+}
+
+function organizeJpg() {
+  var files = document.getElementById("jpg-files").files;
+  if (!files.length) {
+    showResult("jpg-result", "error", "Please select files first!");
+    return;
+  }
+
+  var fd = new FormData();
+  for (var i = 0; i < files.length; i++) fd.append("files", files[i]);
+
+  showLoading("jpg-result", "Organizing JPG files...");
+
+  fetch("/organize-jpg", {method:"POST", body:fd})
+  .then(function(r){ return r.json(); })
+  .then(function(d){
+    if (d.success) {
+      lastJpgFolder = d.dest.replace(/\\/g, "/");
+
+      var html = '<div class="res-success">' + d.message + '</div>';
+      html += '<div class="res-stats">';
+      html += '<div class="stat"><span class="snum">' + d.total + '</span><span class="slabel">JPGs Moved</span></div>';
+      html += '<div class="stat"><span class="snum">' + d.skipped.length + '</span><span class="slabel">Skipped</span></div>';
+      html += '</div>';
+
+      if (d.moved.length) {
+        html += '<div class="res-list"><div class="rl-title">✅ Moved JPG Files:</div>';
+        d.moved.forEach(function(f){
+          html += '<div class="rl-item">📷 ' + f + '</div>';
+        });
+        html += '</div>';
+      }
+
+      if (d.skipped.length) {
+        html += '<div class="res-list" style="margin-top:8px"><div class="rl-title">⏭ Skipped (not JPG):</div>';
+        d.skipped.forEach(function(f){
+          html += '<div class="rl-item" style="color:var(--muted)">📄 ' + f + '</div>';
+        });
+        html += '</div>';
+      }
+
+      html += '<div style="font-size:12px;color:var(--muted);margin-top:10px">📂 ' + d.dest + '</div>';
+
+      showResult("jpg-result", "success", html, true);
+
+      // Auto load image previews
+      if (d.total > 0) {
+        loadImagePreviews(lastJpgFolder);
+      }
+
+    } else {
+      showResult("jpg-result", "error", d.message);
+    }
+  });
+}
+
+function loadImagePreviews(folder) {
+  fetch("/get-folder-images", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({path: folder})
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(d){
+    var wrap    = document.getElementById("images-preview-wrap");
+    var preview = document.getElementById("images-preview");
+    preview.innerHTML = "";
+
+    if (!d.images || d.images.length === 0) {
+      wrap.style.display = "none";
+      return;
+    }
+
+    wrap.style.display = "block";
+    d.images.forEach(function(img){
+      var div = document.createElement("div");
+      div.className = "img-card";
+      div.innerHTML =
+        '<img src="' + img.url + '" onclick="openImg(\'' + img.url + '\')" />' +
+        '<div class="img-name">' + img.name + '</div>';
+      preview.appendChild(div);
+    });
+  });
+}
+
+function openImg(url) {
+  window.open(url, "_blank");
+}
+
+// ── TOOL 2: EMAIL ──
+function updateEmailLabel() {
+  var file = document.getElementById("email-file").files[0];
+  document.getElementById("email-label").textContent = file ? file.name : "No file selected";
+  if (file) document.getElementById("email-upload-area").classList.add("has-file");
+}
+
+function extractEmails() {
+  var file = document.getElementById("email-file").files[0];
+  if (!file) {
+    showResult("email-result", "error", "Please select a .txt file first!");
+    return;
+  }
+
+  var fd = new FormData();
+  fd.append("txtfile", file);
+
+  showLoading("email-result", "Extracting emails...");
+
+  fetch("/extract-emails", {method:"POST", body:fd})
+  .then(function(r){ return r.json(); })
+  .then(function(d){
+    if (d.success) {
+      var html = '<div class="res-success">' + d.message + '</div>';
+      html += '<div class="res-stats"><div class="stat"><span class="snum">' + d.total + '</span><span class="slabel">Emails Found</span></div></div>';
+      if (d.emails.length) {
+        html += '<div class="res-list"><div class="rl-title">📧 Extracted Emails:</div>';
+        d.emails.forEach(function(e){
+          html += '<div class="rl-item">✉️ ' + e + '</div>';
+        });
+        html += '</div>';
+      }
+      showResult("email-result", "success", html, true);
+    } else {
+      showResult("email-result", "error", d.message);
+    }
+  });
+}
+
+// ── TOOL 3: SCRAPER ──
+function setUrl(url) {
+  document.getElementById("scrape-url").value = url;
+}
+
+function scrapeWebsite() {
+  var url = document.getElementById("scrape-url").value.trim();
+  if (!url) {
+    showResult("scraper-result", "error", "Please enter a URL!");
+    return;
+  }
+
+  showLoading("scraper-result", "Scraping website...");
+
+  fetch("/scrape", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({url: url})
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(d){
+    if (d.success) {
+      var html = '<div class="res-success">' + d.message + '</div>';
+      html += '<div class="scrape-result">';
+      html += '<div class="sr-item"><div class="sr-label">🔤 Title</div><div class="sr-value">' + d.title + '</div></div>';
+      if (d.description) {
+        html += '<div class="sr-item"><div class="sr-label">📝 Description</div><div class="sr-value">' + d.description + '</div></div>';
+      }
+      if (d.h1s && d.h1s.length) {
+        html += '<div class="sr-item"><div class="sr-label">H1 Headings</div>';
+        d.h1s.forEach(function(h){ html += '<div class="sr-value">• ' + h + '</div>'; });
+        html += '</div>';
+      }
+      html += '</div>';
+      html += '<a href="/download-scraped/' + d.file + '" class="btn-download">⬇ Download Report</a>';
+      showResult("scraper-result", "success", html, true);
+    } else {
+      showResult("scraper-result", "error", d.message);
+    }
+  });
+}
+
+// ── HELPERS ──
+function showLoading(id, msg) {
+  var box = document.getElementById(id);
+  box.style.display = "block";
+  box.className = "result-box loading";
+  box.innerHTML = '<div class="loading-wrap"><div class="spinner"></div><span>' + msg + '</span></div>';
+}
+
+function showResult(id, type, html, raw) {
+  var box = document.getElementById(id);
+  box.style.display = "block";
+  box.className = "result-box " + type;
+  if (raw) {
+    box.innerHTML = html;
+  } else {
+    box.innerHTML = '<div class="res-' + type + '">' + html + '</div>';
+  }
+}
+</script>
+</body>
+</html>

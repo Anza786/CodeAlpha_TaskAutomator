@@ -1,0 +1,20 @@
+Web Scraping Report
+Generated : 2026-06-30 02:20:17
+URL       : https://www.torontocupcake.com/index.html
+==================================================
+
+TITLE:
+Toronto Cupcake - Home
+
+DESCRIPTION:
+Toronto Cupcake cupcakes baked fresh daily customized and delivered
+
+H1 HEADINGS:
+  - TORONTO CUPCAKE
+
+H2 HEADINGS:
+  - Why does Toronto Cupcake have the best cupcakes in the GTA GTHA?
+  - Specialty Cupcakes for Every Season
+  - Celebrate with Toronto Cupcake
+  - Order Cupcakes Online Today!
+  - 
